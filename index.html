@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK TUNES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+
+    <header class="app-bar">
+        <h1>RK TUNES</h1>
+        <div class="actions">
+            <button id="search-toggle">🔍</button>
+            <label for="media-bulk-upload" class="icon-btn" title="Load Multiple Files">📁</label>
+            <input type="file" id="media-bulk-upload" accept="audio/*,video/*" multiple hidden>
+        </div>
+    </header>
+
+    <div id="search-container" class="hidden">
+        <input type="text" id="search-input" placeholder="Search files, artists, albums...">
+    </div>
+
+    <div class="categories" id="tabs-container">
+        <button class="pill" data-tab="videos">▶ Videos</button>
+        <button class="pill active" data-tab="songs">Songs</button>
+        <button class="pill" data-tab="playlists">Playlists</button>
+        <button class="pill" data-tab="folders">Folders</button>
+        <button class="pill" data-tab="artists">Artists</button>
+        <button class="pill" data-tab="albums">Albums</button>
+    </div>
+
+    <main id="main-view" class="content-container">
+        <div class="empty-state">
+            <p>Tap the 📁 icon to select and load multiple music & video files from your device!</p>
+        </div>
+    </main>
+
+    <div id="video-overlay" class="video-overlay hidden">
+        <video id="main-video-player" controls playsinline></video>
+        <div class="video-controls-bar">
+            <h3 id="video-overlay-title">Video Track</h3>
+            <button id="close-video-btn">✖ Close Screen</button>
+        </div>
+    </div>
+
+    <div class="mini-player" id="mini-player">
+        <div class="player-info" id="open-full-player-trigger">
+            <div class="player-art" id="player-art-thumbnail">🎵</div>
+            <div class="player-text">
+                <h3 id="now-playing-title">Not Playing</h3>
+                <p id="now-playing-artist">Select a track</p>
+            </div>
+        </div>
+        <div class="player-controls">
+            <button id="play-pause-btn" class="ctrl-btn">▶</button>
+            <button id="next-track-btn" class="ctrl-btn">⏭</button>
+        </div>
+        <audio id="core-player"></audio>
+    </div>
+
+    <div id="fullscreen-player" class="fullscreen-player hidden">
+        <header class="player-header">
+            <button id="close-full-player-btn">▼</button>
+            <div>
+                <h2>Now Playing</h2>
+                <p id="full-player-subtitle">RK TUNES Engine</p>
+            </div>
+            <button class="more-btn">⋮</button>
+        </header>
+
+        <div class="full-player-body">
+            <div class="disc-wrapper">
+                <div class="vinyl-record" id="vinyl-disc">
+                    <div class="vinyl-center">🎵</div>
+                </div>
+            </div>
+
+            <div class="track-meta-data">
+                <h1 id="full-track-title">No Track Active</h1>
+                <p id="full-track-artist">RK TUNES • <span class="badge">LYRICS</span></p>
+            </div>
+
+            <div class="progress-bar-container">
+                <span id="current-time-label">0:00</span>
+                <div class="progress-bar-track" id="progress-bar-click-area">
+                    <div class="progress-bar-fill" id="progress-fill-line"></div>
+                </div>
+                <span id="total-duration-label">0:00</span>
+            </div>
+
+            <div class="expanded-player-controls">
+                <button id="shuffle-btn" class="alt-ctrl">🔀</button>
+                <button id="prev-btn" class="main-ctrl">⏮</button>
+                <button id="big-play-pause-btn" class="main-ctrl play-circle">▶</button>
+                <button id="next-btn" class="main-ctrl">⏭</button>
+                <button id="loop-btn" class="alt-ctrl">🔁</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
